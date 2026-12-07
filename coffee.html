@@ -1,0 +1,281 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>The Daily News</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            background-color: #f4f1ed;
+            font-family: Georgia, serif;
+        }
+
+        .page {
+            width: 92%;
+            margin: 20px auto;
+            background-color: #f8f1e9;
+            border: 1px solid #ddd;
+        }
+
+
+        header {
+            height: 108px;
+            padding: 12px 45px;
+        }
+
+        .logo {
+            float: left;
+            font-size: 60px;
+            margin-right: 20px;
+        }
+
+        header h1 {
+            float: left;
+            font-size: 60px;
+            margin: 0;
+        }
+
+        .tagline {
+            float: right;
+            border-left: 2px solid #5b3b27;
+            padding: 15px 20px;
+            font-size: 20px;
+            font-style: italic;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            background-color: #302d29;
+            border-bottom: 6px solid #87512d;
+            padding-left: 45px;
+        }
+
+        nav a {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: bold;
+            padding: 12px 25px;
+        }
+
+        nav a:hover {
+            background-color: #89552f;
+        }
+
+        .active {
+            background-color: #89552f;
+        }
+
+
+        .content {
+            padding: 27px 17px 20px;
+            overflow: auto;
+        }
+
+        .main-photo {
+            float: left;
+            width: 29%;
+            height: 393px;
+            object-fit: cover;
+            margin-right: 2%;
+        }
+
+        article {
+            float: left;
+            width: 36%;
+            margin-right: 2%;
+        }
+
+        article h2 {
+            font-size: 36px;
+            margin-top: 8px;
+        }
+
+        .byline {
+            font-size: 20px;
+            margin-bottom: 13px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid black;
+        }
+
+        article p {
+            font-size: 23px;
+            line-height: 1.3;
+        }
+
+
+        aside {
+            float: right;
+            width: 28%;
+            border-left: 1px solid gray;
+            padding-left: 20px;
+            box-sizing: border-box;
+        }
+
+        aside h2 {
+            background-color: #89552f;
+            color: white;
+            font-size: 27px;
+            padding: 12px;
+            margin-top: 0;
+        }
+
+        .related-item {
+            height: 108px;
+            border-bottom: 1px solid gray;
+            margin-bottom: 13px;
+        }
+
+        .related-item img {
+            float: left;
+            width: 42%;
+            height: 90px;
+            object-fit: cover;
+            margin-right: 5%;
+        }
+
+        .related-item span {
+            float: left;
+            width: 53%;
+            font-size: 20px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            clear: both;
+            background-color: #302d29;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            font-size: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+
+    <header>
+
+        <div class="logo">☕</div>
+
+        <h1>The Daily News</h1>
+
+        <div class="tagline">
+            Your Daily Dose of Inspiration
+        </div>
+
+    </header>
+
+
+    <nav>
+        <a href="#" class="active">Home</a>
+        <a href="#">World</a>
+        <a href="#">Technology</a>
+        <a href="#">Lifestyle</a>
+        <a href="#">Travel</a>
+        <a href="#">About</a>
+    </nav>
+
+
+    <div class="content">
+
+        <img class="main-photo"
+        src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800"
+        alt="Coffee">
+
+        <article>
+
+            <h2>Good Coffee, Good Mood</h2>
+
+            <div class="byline">
+                By Mona Monir | Nov 29, 2026
+            </div>
+
+            <hr>
+
+            <p>
+                Coffee is more than just a drink — it’s a feeling!
+                A warm cup of coffee can boost your energy,
+                improve focus, and bring a smile to your face.
+            </p>
+
+            <p>
+                Whether you prefer it black, with milk,
+                or a hint of cinnamon, coffee is always
+                a great idea.
+            </p>
+
+            <p>
+                So, take a break, enjoy your coffee,
+                and make the most of your day!
+            </p>
+
+        </article>
+
+        <aside>
+
+            <h2>Related Articles</h2>
+
+            <div class="related-item">
+
+                <img
+                src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=500"
+                alt="Books">
+
+                <span>
+                    Top 5 Books<br>
+                    for 2026
+                </span>
+
+            </div>
+
+            <div class="related-item">
+
+                <img
+                src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?w=500"
+                alt="Travel">
+
+                <span>
+                    Best Travel<br>
+                    Destinations
+                </span>
+
+            </div>
+
+            <div class="related-item">
+
+                <img
+                src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=500"
+                alt="Camera">
+
+                <span>
+                    Photography<br>
+                    Tips for Beginners
+                </span>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+    <footer>
+        © 2026 The Daily News. All rights reserved.
+    </footer>
+
+</div>
+
+</body>
+</html>

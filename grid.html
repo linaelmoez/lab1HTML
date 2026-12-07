@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            padding: 0px;
+            margin: 0px;
+            box-sizing: border-box;
+        }
+        .container{
+            min-height: 100vh;
+            display: grid;
+            width: 100%;
+            grid-template-columns:400px 1fr;
+        }
+        .navbar li{
+            margin-left: 10px;
+            display: inline-block;
+            padding: 12px 24px;
+            color: aliceblue;
+            font-weight: bold;
+            font-size: 20px;
+            cursor: pointer;
+            
+        }
+        .navbar li:first-child{
+            background-color: #b8a575; 
+            padding: 5px 8px;
+            border-radius: 10px;
+        }
+        .lina li:first-child{
+            color: #a18e60;
+        }
+        .navbar{
+            background-color: #ceb77f;
+            height: 70px;
+        }
+        .images{
+            display: grid;
+            grid-template-columns: repeat(4,1fr);
+            gap: 0;
+        }
+        .images img{
+            width: 100%;
+            object-fit: cover;
+            height: 305px;
+            display: block;
+            
+            
+        }
+        .right{
+            height: 100%;
+            
+
+        }
+        body{
+            min-height: 100vh;
+        }
+        .lina{
+            margin-left: 30px;
+
+            
+        }
+        .ink{
+            text-align: center;
+        }
+        ul{
+            list-style: none;
+        }
+        li{
+            margin: 20px;
+        }
+        .widget{
+            
+            margin: 35px;
+            padding: 15px;
+        }
+        .sixpic{
+            margin: 30px;
+
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 10px;
+        }
+        .sixpic img{
+            
+            width: 110px;
+            height: 110px;
+            object-fit: cover;  
+        }
+        h3{
+            color: #a18e60;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="left">
+            <div class="ink">
+                <img src="images/inkkkk.png">
+            </div>
+            <div class="lina">  
+                <ul>
+                    <li>
+                        <b>Protofolio</b>
+                    </li>
+                    <li>
+                        About Us
+                    </li>
+                    <li>
+                        BLog
+                    </li>
+                    <li>
+                        Buy This Theme
+                    </li>
+            </div>
+            <div class="widget">
+                <h3>A Text Widget</h3>
+                <br>
+                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Consequuntur, rerum.</p>
+                <br>
+                <h3>Flicker</h3>
+            </div>
+            
+            <div class="sixpic">
+                <img src="images/lina2.jpeg">
+                <img src="images/lina3.jpeg">
+                <img src="images/lina4.jpeg">
+                <img src="images/lina5.jpeg">
+                <img src="images/lina6.jpeg">
+                <img src="images/lina7.jpeg">
+            </div>
+                      
+        </div>
+        <div class="right">
+            <div class="navbar">
+                <ul>
+                    <li>
+                        All
+                    </li>
+                    <li>
+                       Illustration
+                    </li>
+                    <li>
+                        Motion
+                    </li>
+                    <li>
+                        Photography
+                    </li>
+                    <li>
+                        Print
+                    </li>
+                </ul>
+            </div>
+            <div class ="images">
+                <img src="images/lina1.jpeg">
+                <img src="images/lina2.jpeg">
+                <img src="images/lina3.jpeg">
+                <img src="images/lina4.jpeg">
+                <img src="images/lina13.jpeg">
+                <img src="images/lina6.jpeg">
+                <img src="images/lina7.jpeg">
+                <img src="images/lina8.jpeg">
+                <img src="images/lina9.jpeg">
+                <img src="images/lina10.jpeg">
+                <img src="images/lina11.jpeg">
+                <img src="images/lina12.jpeg">
+            </div>
+        </div>
+
+    </div>
+    
+</body>
+</html>

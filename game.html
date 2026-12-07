@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Match</title>
+
+    <style>
+        body {
+            display: flex;
+            width: 100%;
+            justify-content: center;
+            align-items: center;
+            background-color: #afd0fb;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .box {
+            border: 5px white solid;
+            background-color: white;
+            text-align: center;
+            align-content: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 40%;
+            border-radius: 15px;
+            box-shadow: 15px 15px 20px #f9a8bf;
+        }
+
+        .results {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+        }
+
+        .results div {
+            margin-right: 20px;
+            font-size: 24px;
+            width: 140px;
+        }
+
+        #moves {
+            border: 2px #ed7199 solid;
+            background-color: #edc6d1;
+            border-radius: 10px;
+        }
+
+        #time {
+            border: 2px #4285df solid;
+            background-color: #afd0fb;
+            border-radius: 10px;
+        }
+
+        #pairs {
+            border: 2px #597059 solid;
+            background-color: #accdac;
+            border-radius: 10px;
+        }
+
+        #find {
+            font-size: 18px;
+        }
+
+        .pictures {
+            width: 50%;
+            height: 60vh;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(4, 1fr);
+            gap: 7px;
+            margin: 10px;
+            justify-content: center;
+        }
+
+        .card {
+            width: 120px;
+            height: 120px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .card input {
+            display: none;
+        }
+
+        .inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .front, .back {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            border: 2px lightblue solid;
+            border-radius: 10px;
+            background-color: #afd0fb;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            backface-visibility: hidden;
+        }
+
+        .back {
+            background-color: #edc6d1;
+            transform: rotateY(180deg);
+        }
+
+        .card input:checked + .inner {
+            transform: rotateY(180deg);
+        }
+
+        .memorymatch {
+            display: flex;
+            flex-direction: row;
+            font-family: 'Purisa', sans-serif;
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        .memory {
+            margin-right: 7px;
+            color: #ed7199;
+        }
+
+        .match {
+            color: #4285df;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+
+        <div class="memorymatch">
+            <div class="memory">Memory</div>
+            <div class="match">Match</div>
+        </div>
+
+        <p id="find">Find all matching pairs!</p>
+
+        <div class="results">
+            <div id="moves">Moves<br>02</div>
+            <div id="time">Time<br>00:06</div>
+            <div id="pairs">Matched Pairs<br>0/8</div>
+        </div>
+
+        <div class="pictures">
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="inner">
+                    <div class="front">?</div>
+                    <div class="back">1</div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="inner">
+                    <div class="front">?</div>
+                    <div class="back">2</div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="inner">
+                    <div class="front">?</div>
+                    <div class="back">3</div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="inner">
+                    <div class="front">?</div>
+                    <div class="back">4</div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="inner">
+                    <div class="front">?</div>
+                    <div class="back">5</div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="inner">
+                    <div class="front">?</div>
+                    <div class="back">6</div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="inner">
+                    <div class="front">?</div>
+                    <div class="back">7</div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="inner">
+                    <div class="front">?</div>
+                    <div class="back">8</div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="inner">
+                    <div class="front">?</div>
+                    <div class="back">9</div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="inner">
+                    <div class="front">?</div>
+                    <div class="back">10</div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="inner">
+                    <div class="front">?</div>
+                    <div class="back">11</div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="inner">
+                    <div class="front">?</div>
+                    <div class="back">12</div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="inner">
+                    <div class="front">?</div>
+                    <div class="back">13</div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="inner">
+                    <div class="front">?</div>
+                    <div class="back">14</div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="inner">
+                    <div class="front">?</div>
+                    <div class="back">15</div>
+                </div>
+            </label>
+
+            <label class="card">
+                <input type="checkbox">
+                <div class="inner">
+                    <div class="front">?</div>
+                    <div class="back">16</div>
+                </div>
+            </label>
+
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,365 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Knowledge Challenge</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f5fc;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .quiz-container {
+            width: 420px;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        .header {
+            background: linear-gradient(120deg, #5555e9, #8064ed);
+            padding: 20px;
+            color: white;
+        }
+
+        .title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .icon {
+            background: #ffcc39;
+            color: #333;
+            padding: 9px;
+            border-radius: 9px;
+            font-size: 20px;
+        }
+
+        .title h2 {
+            font-size: 18px;
+        }
+
+        .title p {
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        .header-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            font-size: 11px;
+        }
+
+        .question-number,
+        .timer,
+        .score {
+            padding: 7px 12px;
+            border-radius: 20px;
+        }
+
+        .question-number {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .timer {
+            background: #ff8068;
+        }
+
+        .score {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+
+        .quiz-body {
+            padding: 20px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #777;
+            margin-bottom: 8px;
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: #eee;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .progress {
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, #16a085, #3498db);
+            border-radius: 10px;
+        }
+
+
+        .question {
+            font-size: 18px;
+            line-height: 1.4;
+            color: #222;
+            margin-bottom: 15px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 9px 12px;
+            border: 1px solid #e5e5e5;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .option-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .option p {
+            font-size: 12px;
+            color: #333;
+        }
+
+        .letter {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 7px;
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .blue {
+            background: #27a5e8;
+        }
+
+        .green {
+            background: #13a786;
+        }
+
+        .yellow {
+            background: #ffc52f;
+            color: #333;
+        }
+
+        .red {
+            background: #ff7867;
+        }
+
+
+        .option input {
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border: 2px solid #aaa;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .option:hover {
+            border-color: #7965d9;
+            background: #f5f3ff;
+        }
+
+        .option:has(input:checked) {
+            border: 1.5px solid #7965d9;
+            background: #f1efff;
+            box-shadow: 0 2px 5px rgba(100, 80, 200, 0.15);
+        }
+
+        .option input:checked {
+            border-color: #7965d9;
+            background: #7965d9;
+            box-shadow: inset 0 0 0 3px white;
+        }
+
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+        }
+
+        button {
+            border: none;
+            padding: 11px 20px;
+            border-radius: 9px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .next {
+            background: #eee;
+            color: #aaa;
+        }
+
+        .submit {
+            background: linear-gradient(120deg, #7771d9, #8a75e5);
+            color: white;
+            transition: 0.3s;
+        }
+
+        .submit:hover {
+            background: #6255c7;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="quiz-container">
+        <div class="header">
+
+            <div class="title">
+
+                <div class="icon">❓</div>
+
+                <div>
+                    <h2>Knowledge Challenge</h2>
+                    <p>Web basics</p>
+                </div>
+
+            </div>
+
+            <div class="header-info">
+
+                <span class="question-number">
+                    Question 5 of 10
+                </span>
+
+                <span class="timer">
+                    ⏱ 00:29
+                </span>
+
+                <span class="score">
+                    ⭐ Score 30
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="quiz-body">
+
+
+            <div class="progress-info">
+                <span>Progress</span>
+                <span>50%</span>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress"></div>
+            </div>
+
+            <h3 class="question">
+                Which language adds interactivity in the browser?
+            </h3>
+
+
+            <div class="options">
+
+                <label class="option">
+
+                    <div class="option-left">
+                        <span class="letter blue">A</span>
+                        <p>Sass</p>
+                    </div>
+
+                    <input type="radio" name="answer">
+
+                </label>
+
+
+                <label class="option">
+
+                    <div class="option-left">
+                        <span class="letter green">B</span>
+                        <p>JavaScript</p>
+                    </div>
+
+                    <input type="radio" name="answer">
+
+                </label>
+
+
+                <label class="option">
+
+                    <div class="option-left">
+                        <span class="letter yellow">C</span>
+                        <p>JSON</p>
+                    </div>
+
+                    <input type="radio" name="answer">
+
+                </label>
+
+
+                <label class="option">
+
+                    <div class="option-left">
+                        <span class="letter red">D</span>
+                        <p>Markdown</p>
+                    </div>
+
+                    <input type="radio" name="answer">
+
+                </label>
+
+            </div>
+
+            <div class="footer">
+
+                <button class="next">
+                    Next Question
+                </button>
+
+                <button class="submit">
+                    Submit Answer
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
